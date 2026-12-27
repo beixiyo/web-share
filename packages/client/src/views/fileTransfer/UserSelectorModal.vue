@@ -3,23 +3,23 @@
     v-model="show"
     class="UserSelectorModal-container"
     :title="t('userSelector.title')"
-    height="60vh"
+    height="min(70dvh, 520px)"
     variant="info"
   >
-    <div class="size-full flex flex-col rounded-2xl">
+    <div class="min-h-0 size-full flex flex-col rounded-2xl">
       <!-- 头部信息 -->
-      <div class="flex-shrink-0 pb-4 sm:px-4 sm:pb-3 sm:pt-4">
-        <div class="flex items-center space-x-4 sm:space-x-3">
+      <div class="flex-shrink-0 pb-3 sm:pb-4">
+        <div class="flex items-center gap-3 sm:gap-4">
           <div
-            class="size-12 flex flex-shrink-0 items-center justify-center rounded-full bg-blue-100 sm:size-10 dark:bg-blue-900/30"
+            class="size-10 flex flex-shrink-0 items-center justify-center rounded-full bg-blue-100 sm:size-12 dark:bg-blue-900/30"
           >
-            <Users class="h-6 w-6 text-blue-600 sm:h-5 sm:w-5 dark:text-blue-400" />
+            <Users class="h-5 w-5 text-blue-600 sm:h-6 sm:w-6 dark:text-blue-400" />
           </div>
           <div class="min-w-0 flex-1">
-            <h3 class="truncate text-lg text-gray-900 font-semibold sm:text-base dark:text-gray-100">
+            <h3 class="truncate text-base text-gray-900 font-semibold sm:text-lg dark:text-gray-100">
               {{ t('userSelector.title') }}
             </h3>
-            <div class="truncate text-sm text-gray-500 sm:text-xs dark:text-gray-400">
+            <div class="truncate text-xs text-gray-500 sm:text-sm dark:text-gray-400">
               {{ contentType === 'files' ? t('userSelector.sendFiles', { count: contentCount }, contentCount) : t('userSelector.sendText') }}
             </div>
           </div>
@@ -27,11 +27,11 @@
 
         <!-- 统计信息 -->
         <div
-          class="mt-4 rounded-lg from-blue-50 to-emerald-50 bg-gradient-to-r p-3 dark:from-blue-900/20 dark:to-emerald-900/20 sm:p-2"
+          class="mt-3 rounded-lg from-blue-50 to-emerald-50 bg-gradient-to-r p-2.5 sm:mt-4 dark:from-blue-900/20 dark:to-emerald-900/20 sm:p-3"
         >
-          <div class="flex items-center justify-between text-sm sm:text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-1 text-xs sm:text-sm">
             <span class="text-gray-600 font-medium dark:text-gray-400">{{ t('userSelector.onlineUsersLabel') }}</span>
-            <div class="flex items-center space-x-3 sm:space-x-2">
+            <div class="flex items-center gap-2 sm:gap-3">
               <span class="text-blue-600 font-semibold dark:text-blue-400">
                 {{ t('userSelector.usersOnline', { count: onlineUsers.length }, onlineUsers.length) }}
               </span>
@@ -45,7 +45,7 @@
       </div>
 
       <!-- 用户列表 -->
-      <div class="flex-1 overflow-y-auto">
+      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div class="space-y-2 sm:space-y-1.5">
           <div
             v-for="user in onlineUsers"

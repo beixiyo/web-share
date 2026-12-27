@@ -62,11 +62,27 @@ export class FileDownloadManager {
     const resumeInfo = await this.resumeManager.getResumeInfo(this.currentFileHash)
 
     /** 创建下载器 */
-    this.downloader = await createStreamDownloader(fileMeta.name, {
-      serviceWorker: { scriptUrl: streamDownloadWorkerUrl },
-      contentLength: fileMeta.size,
-      mimeType: fileMeta.type as MIMEType,
-    })
+    try {
+      this.downloader = await createStreamDownloader(fileMeta.name, {
+        serviceWorker: { scriptUrl: streamDownloadWorkerUrl },
+        contentLength: fileMeta.size,
+        mimeType: fileMeta.type as MIMEType,
+      })
+    }
+    catch (error) {
+      if (typeof error === 'object' && error !== null && 'name' in error && error.name === 'AbortError') {
+        this.config.sendJSON({ type: Action.DenyFile, data: null })
+        this.cleanup()
+        return
+      }
+
+      this.config.onError?.(this.formatError({
+        code: 'file_download_failed',
+        params: { error: String(error) },
+      }))
+      this.cleanup()
+      return
+    }
 
     let lastOffset = -1
     /**

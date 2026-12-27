@@ -5,10 +5,10 @@
     :title="t('sendTextModal.title', { name: toName })"
     height="auto"
   >
-    <div class="p-4 sm:p-3">
+    <div class="pt-1">
       <textarea
         v-model.trim="textModel"
-        class="h-32 w-full border rounded-lg bg-gray-50 p-3 sm:h-24 dark:border-gray-600 dark:bg-gray-700/50 sm:p-2 sm:text-sm dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-emerald-400 dark:placeholder-gray-400"
+        class="h-32 w-full border rounded-lg bg-gray-50 p-3 text-sm sm:h-36 dark:border-gray-600 dark:bg-gray-700/50 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-emerald-400 dark:placeholder-gray-400"
         :placeholder="t('sendTextModal.placeholder')"
       />
     </div>

@@ -6,9 +6,9 @@
     height="auto"
   >
 
-    <div class="p-4 sm:p-3">
+    <div class="pt-1">
       <div
-        class="h-40 w-full overflow-y-auto border rounded-lg bg-gray-50 p-3 sm:h-32 dark:border-gray-600 dark:bg-gray-700/50 sm:text-sm dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-emerald-400"
+        class="max-h-48 min-h-28 w-full overflow-y-auto whitespace-pre-wrap break-words border rounded-lg bg-gray-50 p-3 text-sm sm:max-h-56 dark:border-gray-600 dark:bg-gray-700/50 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-emerald-400"
       >
         {{ props.text }}
       </div>

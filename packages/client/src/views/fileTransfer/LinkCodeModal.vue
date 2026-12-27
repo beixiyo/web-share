@@ -5,7 +5,7 @@
     :title="t('linkCodeModal.title')"
     height="auto"
   >
-    <div class="p-4 sm:p-3">
+    <div class="pt-1">
       <!-- 选项卡 -->
       <div
         class="mb-4 flex gap-1 rounded-lg bg-gray-100 p-1 dark:bg-gray-700"
@@ -36,7 +36,7 @@
         <div class="text-center">
           <div
             v-if="roomCode"
-            class="mb-4 text-6xl text-emerald-600 font-bold tracking-wider font-mono dark:text-emerald-400"
+            class="mb-4 break-all text-4xl text-emerald-600 font-bold tracking-wider font-mono sm:text-6xl dark:text-emerald-400"
           >
             {{ roomCode }}
           </div>

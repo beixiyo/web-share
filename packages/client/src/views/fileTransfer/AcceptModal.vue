@@ -3,32 +3,32 @@
     v-model="show"
     class="AcceptModal-container"
     :title="t('acceptModal.title')"
-    height="80vh"
-    width="clamp(345px, 800px, 60vw)"
+    height="auto"
+    width="min(720px, 100%)"
     variant="info"
   >
 
     <div
-      class="size-full flex flex-col rounded-2xl"
+      class="min-h-0 flex flex-col rounded-2xl"
     >
       <!-- 头部信息 - 固定区域 -->
-      <div class="flex-shrink-0 pb-4 sm:px-4 sm:pb-3 sm:pt-4">
-        <div class="flex items-center space-x-4 sm:space-x-3">
+      <div class="flex-shrink-0 pb-3 sm:pb-4">
+        <div class="flex items-center gap-3 sm:gap-4">
           <div
-            class="size-12 flex flex-shrink-0 items-center justify-center rounded-full bg-emerald-100 sm:size-10 dark:bg-emerald-900/30"
+            class="size-10 flex flex-shrink-0 items-center justify-center rounded-full bg-emerald-100 sm:size-12 dark:bg-emerald-900/30"
           >
             <Blend
-              class="h-6 w-6 text-emerald-600 sm:h-5 sm:w-5 dark:text-emerald-400"
+              class="h-5 w-5 text-emerald-600 sm:h-6 sm:w-6 dark:text-emerald-400"
             />
           </div>
           <div class="min-w-0 flex-1">
             <h3
-              class="truncate text-lg text-gray-900 font-semibold sm:text-base dark:text-gray-100"
+              class="truncate text-base text-gray-900 font-semibold sm:text-lg dark:text-gray-100"
             >
               {{ t('acceptModal.title') }}
             </h3>
             <div
-              class="truncate text-sm text-gray-500 sm:text-xs dark:text-gray-400"
+              class="truncate text-xs text-gray-500 sm:text-sm dark:text-gray-400"
             >
               {{ t('acceptModal.from', { name: fromUser || t('acceptModal.unknownUser') }) }}
             </div>
@@ -38,13 +38,13 @@
 
         <!-- 统计信息卡片 -->
         <div
-          class="mt-4 rounded-lg from-emerald-50 to-blue-50 bg-gradient-to-r p-3 dark:from-emerald-900/20 dark:to-blue-900/20 sm:p-2"
+          class="mt-3 rounded-lg from-emerald-50 to-blue-50 bg-gradient-to-r p-2.5 sm:mt-4 dark:from-emerald-900/20 dark:to-blue-900/20 sm:p-3"
         >
-          <div class="flex items-center justify-between text-sm sm:text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-1 text-xs sm:text-sm">
             <span
               class="text-gray-600 font-medium dark:text-gray-400"
             >{{ t('acceptModal.total') }}</span>
-            <div class="flex items-center space-x-3 sm:space-x-2">
+            <div class="flex items-center gap-2 sm:gap-3">
               <span
                 class="text-emerald-600 font-semibold dark:text-emerald-400"
               >
@@ -61,21 +61,21 @@
       </div>
 
       <!-- 主要内容区域 - 可滚动 -->
-      <div class="flex flex-1 flex-col pt-4">
+      <div class="flex flex-1 flex-col pt-1 sm:pt-2">
         <!-- 文件列表 -->
         <div class="flex-1">
-          <div class="space-y-2 sm:space-y-1.5">
+          <div class="space-y-1.5 sm:space-y-2">
             <div
               v-for="(file, index) in fileMetas" :key="index"
-              class="group flex items-center rounded-xl bg-gray-50/50 p-3 transition-all duration-200 dark:bg-gray-700/30 hover:bg-gray-100/80 sm:p-2.5 hover:shadow-sm dark:hover:bg-gray-600/50"
+              class="group flex items-center rounded-xl bg-gray-50/50 p-2.5 transition-all duration-200 dark:bg-gray-700/30 hover:bg-gray-100/80 sm:p-3 hover:shadow-sm dark:hover:bg-gray-600/50"
             >
               <!-- 文件序号 -->
-              <div class="mr-3 flex-shrink-0 sm:mr-2">
+              <div class="mr-2 flex-shrink-0 sm:mr-3">
                 <div
-                  class="h-8 w-8 flex items-center justify-center rounded-lg from-emerald-100 to-emerald-200 bg-gradient-to-br sm:h-7 sm:w-7 dark:from-emerald-900/40 dark:to-emerald-800/40"
+                  class="h-7 w-7 flex items-center justify-center rounded-lg from-emerald-100 to-emerald-200 bg-gradient-to-br sm:h-8 sm:w-8 dark:from-emerald-900/40 dark:to-emerald-800/40"
                 >
                   <span
-                    class="text-xs text-emerald-700 font-bold sm:text-[10px] dark:text-emerald-300"
+                    class="text-[11px] text-emerald-700 font-bold sm:text-xs dark:text-emerald-300"
                   >
                     {{ index + 1 }}
                   </span>
@@ -83,14 +83,14 @@
               </div>
 
               <!-- 文件图标 -->
-              <div class="mr-3 h-10 w-10 flex-shrink-0 sm:mr-2 sm:h-8 sm:w-8">
+              <div class="mr-2 h-8 w-8 flex-shrink-0 sm:mr-3 sm:h-10 sm:w-10">
                 <div
                   class="h-full w-full flex items-center justify-center rounded-lg transition-transform group-hover:scale-105"
                   :class="getFileIconClass(file.type)"
                 >
                   <component
                     :is="getFileIcon(file.type)"
-                    class="h-5 w-5 sm:h-4 sm:w-4"
+                    class="h-4 w-4 sm:h-5 sm:w-5"
                   />
                 </div>
               </div>
@@ -98,18 +98,18 @@
               <!-- 文件信息 -->
               <div class="min-w-0 flex-1">
                 <div
-                  class="truncate text-sm text-gray-900 font-medium transition-colors sm:text-xs dark:text-gray-100 group-hover:text-gray-700 dark:group-hover:text-gray-200"
+                  class="truncate text-xs text-gray-900 font-medium transition-colors sm:text-sm dark:text-gray-100 group-hover:text-gray-700 dark:group-hover:text-gray-200"
                   :title="file.name"
                 >
                   {{ file.name }}
                 </div>
                 <div
-                  class="mt-0.5 flex items-center text-xs text-gray-500 space-x-2 sm:text-[10px] dark:text-gray-400 sm:space-x-1"
+                  class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-gray-500 sm:gap-2 sm:text-xs dark:text-gray-400"
                 >
                   <span class="font-medium">{{ formatByte(file.size) }}</span>
                   <span class="text-gray-300 dark:text-gray-600">•</span>
                   <span
-                    class="rounded bg-gray-200/60 px-1.5 py-0.5 text-[10px] font-medium dark:bg-gray-600/60 sm:px-1 sm:text-[9px]"
+                    class="rounded bg-gray-200/60 px-1.5 py-0.5 text-[10px] font-medium dark:bg-gray-600/60"
                   >
                     {{ getFileTypeLabel(file.type) }}
                   </span>
@@ -121,9 +121,9 @@
           <!-- 空状态 -->
           <div
             v-if="fileMetas.length === 0"
-            class="flex flex-col items-center justify-center py-12 text-gray-400 dark:text-gray-500"
+            class="flex flex-col items-center justify-center py-8 text-gray-400 sm:py-12 dark:text-gray-500"
           >
-            <File class="mb-3 h-12 w-12 opacity-50" />
+            <File class="mb-3 h-10 w-10 opacity-50 sm:h-12 sm:w-12" />
             <p class="text-sm">
               {{ t('acceptModal.noFile') }}
             </p>
@@ -134,10 +134,10 @@
         <!-- 预览图区域 -->
         <div
           v-if="previewSrc"
-          class="border-t border-gray-100 px-6 py-3 dark:border-gray-700 sm:px-4 sm:py-2"
+          class="mt-3 border-t border-gray-100 pt-3 dark:border-gray-700"
         >
           <div
-            class="mb-3 text-sm text-gray-700 font-medium sm:mb-2 sm:text-xs dark:text-gray-300"
+            class="mb-2 text-xs text-gray-700 font-medium sm:mb-3 sm:text-sm dark:text-gray-300"
           >
             {{ t('acceptModal.preview') }}
           </div>
@@ -147,7 +147,7 @@
           >
             <img
               :src="previewSrc"
-              class="max-h-64 w-full object-contain lg:max-h-80 sm:max-h-48"
+              class="block max-h-48 w-full object-contain sm:max-h-64 lg:max-h-80"
               :alt="t('acceptModal.preview')"
             >
           </div>
@@ -158,7 +158,7 @@
     <!-- 底部操作区域 - 固定 -->
     <template #footer>
       <div
-        class="flex flex-shrink-0 gap-4"
+        class="flex flex-shrink-0 gap-3 sm:gap-4"
       >
         <Button
           design-style="ghost"

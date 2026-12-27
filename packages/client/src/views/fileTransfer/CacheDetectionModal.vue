@@ -2,20 +2,20 @@
   <Modal
     v-model="show"
     :title="t('cacheDetection.title')"
-    width="600"
-    height="500"
+    width="min(600px, 100%)"
+    height="auto"
     :closable="false"
   >
     <div class="space-y-4">
       <!-- 缓存信息概览 -->
-      <div class="rounded-lg bg-blue-50 p-4 dark:bg-blue-900/20">
+      <div class="rounded-lg bg-blue-50 p-3 sm:p-4 dark:bg-blue-900/20">
         <div class="mb-2 flex items-center space-x-2">
           <HardDrive class="h-5 w-5 text-blue-600 dark:text-blue-400" />
           <h3 class="text-sm text-blue-800 font-medium dark:text-blue-200">
             {{ t('cacheDetection.overview') }}
           </h3>
         </div>
-        <div class="grid grid-cols-2 gap-4 text-sm">
+        <div class="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2 sm:gap-4">
           <div>
             <span class="text-gray-600 dark:text-gray-400">{{ t('cacheDetection.fileCountLabel') }}:</span>
             <span class="ml-2 text-blue-800 font-medium dark:text-blue-200">
@@ -92,26 +92,29 @@
     </div>
 
     <template #footer>
-      <div class="flex justify-between">
-        <div class="flex space-x-2">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex">
           <Button
             design-style="ghost"
             size="sm"
+            class="w-full sm:w-auto"
             :loading="isClearing"
             @click="handleCleanupExpired"
           >
             {{ t('cacheDetection.cleanExpired') }}
           </Button>
         </div>
-        <div class="flex space-x-2">
+        <div class="flex gap-2">
           <Button
             design-style="ghost"
+            class="flex-1 sm:flex-none"
             @click="handleKeepCache"
           >
             {{ t('cacheDetection.keepCache') }}
           </Button>
           <Button
             variant="danger"
+            class="flex-1 sm:flex-none"
             :loading="isClearing"
             :loading-text="t('cacheDetection.cleaning')"
             @click="handleClearAll"

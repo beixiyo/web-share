@@ -6,7 +6,7 @@
     :title="t('qrCodeModal.title')"
   >
     <div
-      class="flex flex-col items-center gap-2 p-4 sm:gap-1.5 sm:p-3"
+      class="flex flex-col items-center gap-2 py-1 sm:gap-2.5"
     >
       <div
         v-if="qrCodeValue && qrCodeValue.startsWith('data:image/png')"
@@ -15,7 +15,7 @@
         <img
           :src="qrCodeValue"
           :alt="t('qrCodeModal.imageAlt')"
-          class="h-auto max-w-full max-sm:max-w-[250px]"
+          class="block h-auto max-w-[220px] w-full sm:max-w-[260px]"
         >
       </div>
 

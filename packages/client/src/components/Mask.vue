@@ -9,7 +9,7 @@
     leave-to-class="opacity-0"
   >
     <div
-      class="Mask-container fixed inset-0 z-[99] flex items-center justify-center bg-black/50 backdrop-blur-sm"
+      class="Mask-container fixed inset-0 z-[99] flex items-center justify-center overflow-hidden overscroll-contain bg-black/50 p-3 backdrop-blur-sm sm:p-4"
     >
       <slot />
     </div>

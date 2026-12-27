@@ -5,10 +5,10 @@
     :title="t('progressModal.title')"
     :mask-closable="false"
     height="auto"
-    width="clamp(320px, 90vw, 500px)"
+    width="min(500px, 100%)"
   >
 
-    <div class="size-full flex flex-col gap-3 rounded-2xl p-3 sm:gap-4 sm:p-4">
+    <div class="size-full flex flex-col gap-3 rounded-2xl sm:gap-4">
       <!-- 头部信息 -->
       <div class="flex items-center space-x-3 sm:space-x-4">
         <div

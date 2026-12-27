@@ -1,4 +1,4 @@
-/** 验证离线连接的错误回调和 Promise 拒绝均使用调用方当前的语言策略。 */
+/** 验证离线连接的错误回调和 Promise 拒绝均使用调用方当前的语言策略 */
 import { afterAll, expect, test } from 'bun:test'
 import { ServerConnection } from '../packages/client/src/ClientServer/ServerConnection'
 

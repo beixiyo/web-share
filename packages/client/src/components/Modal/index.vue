@@ -17,20 +17,20 @@
       >
         <div
           v-show="show"
-          class="rounded-xl bg-white shadow-black/10 shadow-xl dark:text-slate-200"
+          class="box-border max-h-[calc(100dvh-1.5rem)] max-w-full flex flex-col overflow-hidden overscroll-contain rounded-xl bg-white shadow-black/10 shadow-xl sm:max-h-[90dvh] dark:text-slate-200"
           :class="[variantStyles[variant].bg]"
           :style="modalStyle"
         >
-          <div class="h-full max-h-[85vh] flex flex-col gap-4 p-4 sm:max-h-[90vh] sm:gap-6 sm:p-6">
+          <div class="min-h-0 flex flex-1 flex-col gap-3 p-4 sm:gap-5 sm:p-6">
             <!-- 头部 -->
             <slot name="header">
               <div
-                class="flex items-start justify-between rounded-t"
+                class="flex shrink-0 items-start justify-between rounded-t"
                 :style="headerStyle"
               >
-                <div class="flex items-center gap-2 sm:gap-3">
+                <div class="min-w-0 flex flex-1 items-center gap-2 sm:gap-3">
                   <div
-                    class="rounded-lg p-1 sm:p-1.5"
+                    class="shrink-0 rounded-lg p-1 sm:p-1.5"
                     :class="[variantStyles[variant].iconBg]"
                   >
                     <component
@@ -39,7 +39,7 @@
                       :class="[variantStyles[variant].accent]"
                     />
                   </div>
-                  <h2 class="text-base sm:text-lg">
+                  <h2 class="min-w-0 truncate text-base font-medium sm:text-lg">
                     {{ title ?? t('common.title') }}
                   </h2>
                 </div>
@@ -48,7 +48,7 @@
 
             <!-- 内容区域 -->
             <div
-              class="flex-1 overflow-y-auto"
+              class="min-h-0 flex-1 overflow-y-auto overscroll-contain"
               :style="bodyStyle"
             >
               <slot>
@@ -57,25 +57,27 @@
             </div>
 
             <!-- 底部 -->
-            <slot name="footer">
-              <div
-                class="mt-auto flex items-center justify-end gap-2 sm:gap-4"
-                :style="footerStyle"
-              >
-                <Button
-                  @click="onClose"
+            <div class="shrink-0">
+              <slot name="footer">
+                <div
+                  class="mt-auto flex flex-wrap items-center justify-end gap-2 sm:gap-4"
+                  :style="footerStyle"
                 >
-                  {{ cancelText ?? t('common.cancel') }}
-                </Button>
+                  <Button
+                    @click="onClose"
+                  >
+                    {{ cancelText ?? t('common.cancel') }}
+                  </Button>
 
-                <Button
-                  variant="primary"
-                  @click="onConfirm"
-                >
-                  {{ okText ?? t('common.confirm') }}
-                </Button>
-              </div>
-            </slot>
+                  <Button
+                    variant="primary"
+                    @click="onConfirm"
+                  >
+                    {{ okText ?? t('common.confirm') }}
+                  </Button>
+                </div>
+              </slot>
+            </div>
           </div>
         </div>
       </Transition>
